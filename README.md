@@ -1,9 +1,11 @@
 # Ateliê Celeste — e-commerce
 
 E-commerce de peças bordadas sob encomenda, construído do zero em PHP 8 e MySQL,
-sem framework. Projeto real, em produção, desenvolvido sob a marca **CodeDog**.
+sem framework. Cliente real, desenvolvido sob a marca **CodeDog**.
 
-🔗 **[atelieceleste.com.br](https://atelieceleste.com.br)**
+🔗 **[atelieceleste.com.br](https://atelieceleste.com.br)** — a versão estática
+está no ar; este repositório é a reconstrução com backend, em andamento
+(ver [Estado do projeto](#estado-do-projeto)).
 
 ![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)

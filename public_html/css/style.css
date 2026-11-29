@@ -1,0 +1,2877 @@
+/* ============================================================
+   ATELIÊ CELESTE — folha de estilo
+
+   Ordem: reset > variáveis > grade de fundo > navbar > hero >
+   botões > hero visual > decorações > faixa > seções >
+   catálogo (carrossel) > sobre > frase > depoimentos >
+   checkout > rodapé > carrinho > responsivo
+   ============================================================ */
+
+
+/* =========================================
+   1. RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;   /* compensa a navbar fixa */
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  color: #171717;
+  background: #f7f5e9;
+
+  /* A sangria do carrossel cria largura maior que a janela.
+     "hidden" segura, mas transforma o body em contexto de rolagem,
+     o que pode quebrar o position:sticky da navbar em alguns
+     navegadores. "clip" corta igual SEM criar esse contexto.
+     As duas linhas juntas = navegador antigo usa hidden, novo usa clip. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Android e iOS piscam um retângulo cinza/azul sobre tudo que
+   você toca. Em cima de um card com borda preta grossa isso
+   parece bug, não resposta ao toque. */
+a,
+button,
+label,
+.produto {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   2. VARIÁVEIS
+========================================= */
+
+:root {
+
+  --cream: #f7f5e9;
+  --pink: #ed8bbd;
+  --pink-light: #f4b1d0;
+  --purple: #9ca8d0;
+  --yellow: #f1df91;
+  --star: #8d9bd8;
+
+  --black: #171717;
+  --white: #fffdf5;
+
+  --serif: "Playfair Display", serif;
+
+  /* Arredondamento: grande para caixas, pequeno para o que vai dentro */
+  --raio:   14px;
+  --raio-p: 8px;
+
+  /* Carrossel */
+  --card-w: 280px;    /* largura de um card */
+  --card-gap: 32px;   /* espaço entre eles */
+}
+
+
+/* =========================================
+   3. GRADE DE FUNDO
+   Dois gradientes cruzados desenham o quadriculado
+   sem nenhuma imagem.
+========================================= */
+
+body {
+  background-image:
+      linear-gradient(rgba(40, 40, 40, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(40, 40, 40, .07) 1px, transparent 1px);
+
+  background-size: 28px 28px;
+}
+
+
+/* =========================================
+   4. NAVBAR
+========================================= */
+
+.navbar {
+
+  height: 90px;
+
+  padding: 0 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  border-bottom: 1px solid rgba(0,0,0,.15);
+
+  background: rgba(247,245,233,.92);
+
+  backdrop-filter: blur(10px);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo,
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: .8;
+  text-decoration: none;
+  color: var(--black);
+}
+
+.logo span,
+.footer-logo span {
+
+  font-family: var(--serif);
+
+  font-weight: 900;
+
+  font-size: 30px;
+
+  letter-spacing: -2px;
+}
+
+.logo small,
+.footer-logo small {
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  text-align: center;
+
+  margin-top: 6px;
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a {
+
+  color: var(--black);
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+
+  transition: .3s;
+}
+
+/* (hover: hover) = aparelho com ponteiro de verdade (mouse, trackpad).
+   No celular o navegador deixa o :hover GRUDADO depois do toque, e
+   só o solta quando você toca em outro lugar. Era isso que fazia o
+   card pular 10px e ganhar sombra ao escolher o tamanho. */
+@media (hover: hover) {
+
+  nav a:hover {
+      opacity: .5;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cart-button {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  height: 44px;
+
+  padding: 0 20px;
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition: .25s;
+}
+
+@media (hover: hover) {
+
+  .cart-button:hover {
+
+      transform: translate(-3px, -3px);
+
+      box-shadow: 4px 4px 0 var(--pink);
+  }
+}
+
+.cart-count {
+
+  display: grid;
+
+  place-items: center;
+
+  min-width: 22px;
+
+  height: 22px;
+
+  padding: 0 6px;
+
+  border-radius: 50%;
+
+  background: var(--pink);
+
+  font-size: 11px;
+}
+
+.menu-icon {
+
+  display: none;
+
+  font-size: 25px;
+
+  background: none;
+
+  border: none;
+
+  cursor: pointer;
+
+  color: var(--black);
+}
+
+
+/* =========================================
+   5. HERO
+========================================= */
+
+.hero {
+
+  max-width: 1250px;
+
+  margin: auto;
+
+  padding: 90px 7% 110px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  align-items: center;
+
+  gap: 70px;
+
+  position: relative;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 5;
+}
+
+.eyebrow {
+
+  display: block;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+
+  font-family: var(--serif);
+
+  font-size: clamp(56px, 6.5vw, 96px);
+
+  line-height: .9;
+
+  letter-spacing: -4px;
+
+  max-width: 650px;
+}
+
+.hero h1 em,
+.section-heading em,
+.about h2 em,
+.statement h2 em,
+.checkout h2 em {
+
+  color: var(--pink);
+
+  font-style: italic;
+}
+
+.hero-text > p {
+
+  max-width: 460px;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+  margin-top: 32px;
+
+  color: #505050;
+}
+
+.hero-buttons {
+
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 32px;
+
+  flex-wrap: wrap;
+}
+
+
+/* =========================================
+   6. BOTÕES
+========================================= */
+
+.button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: 145px;
+
+  height: 48px;
+
+  padding: 0 25px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: var(--black);
+
+  font-family: inherit;
+
+  text-decoration: none;
+
+  text-transform: uppercase;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.button.full {
+  width: 100%;
+}
+
+.button.primary {
+
+  background: var(--black);
+
+  color: white;
+}
+
+@media (hover: hover) {
+
+  .button.primary:hover {
+
+      transform: translateY(-4px);
+
+      box-shadow: 5px 5px 0 var(--pink);
+  }
+
+  .button.secondary:hover {
+
+      background: var(--pink);
+
+      border-color: var(--pink);
+  }
+}
+
+.button.dark {
+
+  background: var(--black);
+
+  color: white;
+}
+
+@media (hover: hover) {
+
+  .button.dark:hover {
+
+      transform: translateY(-4px);
+
+      box-shadow: 5px 5px 0 var(--white);
+  }
+}
+
+/* Foco visível: quem navega por teclado precisa enxergar onde está */
+.button:focus-visible,
+.cart-button:focus-visible,
+.carrossel-btn:focus-visible,
+nav a:focus-visible {
+
+  outline: 3px solid var(--purple);
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   7. HERO VISUAL (o palco da colagem)
+
+   width + aspect-ratio = o palco encolhe inteiro,
+   mantendo a forma. Tudo dentro dele é posicionado
+   em %, então a composição é IDÊNTICA em qualquer tela.
+========================================= */
+
+.hero-visual {
+
+  position: relative;
+
+  width: min(100%, 440px);
+
+  aspect-ratio: 44 / 56;
+
+  margin-inline: auto;
+}
+
+
+/* CARTÃO PRINCIPAL */
+
+.main-card {
+
+  position: absolute;
+
+  width: 76%;
+
+  top: 12%;
+
+  left: 60%;                                 /* deslocado p/ abrir espaço */
+
+  transform: translateX(-50%) rotate(3deg);
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  padding: 14px;
+
+  box-shadow: 12px 12px 0 var(--pink);       /* a sombra segue o raio sozinha */
+}
+
+.card-top,
+.card-bottom {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  padding: 7px 4px;
+}
+
+.card-bottom strong {
+
+  font-family: var(--serif);
+
+  font-size: 15px;
+
+  line-height: .9;
+
+  letter-spacing: 0;
+}
+
+/* A moldura segura a proporção e a cor de reserva.
+   Se a foto falhar, o onerror remove a <img> e sobra este bloco. */
+.card-foto {
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;              /* a foto encosta na borda: precisa recortar */
+
+  border-radius: var(--raio-p);
+
+  background: var(--pink-light);
+}
+
+.card-foto img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: 70% center;   /* empurra a modelo p/ longe da polaroide */
+
+  display: block;
+}
+
+
+/* POLAROIDE */
+
+.polaroid {
+
+  position: absolute;
+
+  width: 40%;
+
+  padding: 10px;
+
+  background: white;
+
+  border-radius: var(--raio-p);  /* raio pequeno: polaroide tem canto reto */
+
+  box-shadow: 7px 7px 0 rgba(0,0,0,.15);
+
+  z-index: 4;
+}
+
+.polaroid-back {
+
+  top: -2%;
+
+  left: -2%;
+
+  transform: rotate(-11deg);
+}
+
+.polaroid-foto {
+
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  overflow: hidden;
+
+  border-radius: 4px;
+
+  background: var(--purple);
+}
+
+.polaroid-foto img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.polaroid-caption {
+
+  font-family: var(--serif);
+
+  text-align: center;
+
+  font-size: clamp(13px, 3.5vw, 17px);
+
+  padding: 10px 0 4px;
+}
+
+
+/* MINI CARD ROXO */
+
+.mini-card {
+
+  position: absolute;
+
+  width: 34%;
+
+  aspect-ratio: 15 / 14;
+
+  bottom: 6%;
+
+  right: -4%;
+
+  padding: 5% 6%;
+
+  background: var(--purple);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  transform: rotate(8deg);
+
+  z-index: 5;
+}
+
+.mini-card span {
+
+  font-size: clamp(20px, 6vw, 30px);
+
+  color: var(--pink);
+
+  line-height: 1;
+}
+
+.mini-card p {
+
+  font-family: var(--serif);
+
+  font-weight: 800;
+
+  font-size: clamp(14px, 4vw, 19px);
+
+  line-height: 1;
+
+  margin-top: 8px;
+}
+
+
+/* =========================================
+   8. DECORAÇÕES
+========================================= */
+
+/* O sprite é só um depósito de formas: não ocupa espaço */
+.sprite {
+
+  position: absolute;
+
+  width: 0;
+
+  height: 0;
+
+  overflow: hidden;
+}
+
+/* ---------- ESTRELAS ---------- */
+
+.estrela {
+
+  width: var(--s, 28px);
+
+  height: var(--s, 28px);
+
+  color: var(--star);
+
+  fill: currentColor;            /* o path herda a cor do elemento */
+}
+
+/* Camada atrás do texto do hero.
+   inset negativo = estica para fora do elemento pai. */
+.estrelas {
+
+  position: absolute;
+
+  inset: -50px -40px -20px -50px;
+
+  z-index: -1;                   /* atrás das letras, nunca por cima */
+
+  pointer-events: none;          /* não rouba cliques dos botões */
+}
+
+.estrelas .estrela {
+
+  position: absolute;
+
+  transform: rotate(var(--r, 0deg));
+}
+
+.e1 { --s: 46px; --r: -8deg;  top: 2%;   left: 68%; }
+.e2 { --s: 24px; --r: 12deg;  top: 14%;  left: 58%; }
+.e3 { --s: 32px; --r: -5deg;  top: 40%;  left: 92%; }
+.e4 { --s: 20px; --r: 15deg;  top: 60%;  left: 2%;  }
+.e5 { --s: 38px; --r: -10deg; top: 76%;  left: 86%; }
+.e6 { --s: 16px; --r: 6deg;   top: 30%;  left: -4%; }
+
+/* Só três piscam, em ritmos diferentes: nunca sincronizam.
+   O rotate é repetido no keyframe porque transform é uma
+   propriedade só — sem repetir, a animação apagaria o giro. */
+@keyframes cintilar {
+  0%, 100% { opacity: 1;   transform: rotate(var(--r, 0deg)) scale(1);   }
+  50%      { opacity: .55; transform: rotate(var(--r, 0deg)) scale(.88); }
+}
+
+.e1 { animation: cintilar 4s   ease-in-out infinite; }
+.e3 { animation: cintilar 5.5s ease-in-out .8s infinite; }
+.e5 { animation: cintilar 4.8s ease-in-out 1.6s infinite; }
+
+/* Estrela pequena no rodapé do cartão do hero */
+.estrela-selo {
+  --s: 14px;
+  color: var(--pink);
+}
+
+/* Estrela grande da seção roxa */
+.estrela-grande {
+  --s: 64px;
+  color: var(--pink);
+  margin-top: 40px;
+}
+
+/* ---------- ADESIVOS DE CORAÇÃO ---------- */
+
+.sticker {
+
+  position: absolute;
+
+  z-index: 10;
+
+  border: 1px solid var(--black);
+
+  background: var(--white);
+
+  width: 55px;
+
+  height: 55px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.sticker-heart {
+
+  color: var(--pink);
+
+  font-size: 27px;
+}
+
+.heart-1 { top: 250px;    left: 5%;  transform: rotate(-15deg); }
+.heart-2 { top: 560px;    right: 6%; transform: rotate(15deg);  }
+.heart-3 { bottom: 300px; left: 4%;  transform: rotate(8deg);   }
+
+
+/* =========================================
+   9. FAIXA ROLANTE
+
+   O trilho carrega DUAS cópias idênticas e anda -50%.
+   Quando a 1ª sai de cena, a 2ª está exatamente onde a
+   1ª começou — o salto de volta é invisível.
+========================================= */
+
+.marquee {
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: var(--pink);
+
+  border-top: 2px solid var(--black);
+
+  border-bottom: 2px solid var(--black);
+
+  padding: 18px 0;
+
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.marquee-track {
+
+  display: flex;
+
+  width: max-content;            /* largura da soma das duas cópias */
+
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-item {
+
+  flex: 0 0 auto;                /* nunca encolhe: as cópias têm que ser iguais */
+
+  white-space: nowrap;
+
+  font-family: var(--serif);
+
+  font-size: clamp(16px, 2.2vw, 24px);
+
+  font-weight: 800;
+}
+
+@keyframes marquee {
+
+  from { transform: translateX(0);    }
+
+  to   { transform: translateX(-50%); }
+}
+
+@media (hover: hover) {
+
+  .marquee:hover .marquee-track {
+
+      animation-play-state: paused;
+  }
+}
+
+
+/* =========================================
+   10. SEÇÕES
+========================================= */
+
+.section {
+
+  max-width: 1250px;
+
+  margin: auto;
+
+  padding: 130px 7%;
+}
+
+.section-heading {
+
+  max-width: 600px;
+
+  margin-bottom: 55px;
+}
+
+.section-heading > span {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+
+  font-family: var(--serif);
+
+  font-size: clamp(46px, 6vw, 80px);
+
+  line-height: .95;
+
+  letter-spacing: -3px;
+
+  margin-top: 15px;
+}
+
+.section-heading p {
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  color: #666;
+
+  margin-top: 25px;
+
+  max-width: 500px;
+}
+
+
+/* =========================================
+   11. CATÁLOGO
+
+   --cor-secao e --fundo-secao são injetadas pelo JS
+   em cada <section> e herdadas por todos os filhos.
+   O 2º argumento do var() é o valor de reserva.
+========================================= */
+
+.catalogo {
+
+  background: var(--fundo-secao, transparent);
+
+  max-width: none;               /* o fundo vai de ponta a ponta */
+}
+
+/* O conteúdo volta a ter largura limitada e centralizada */
+.catalogo .section-heading,
+.catalogo .carrossel-dica {
+
+  max-width: 1250px;
+
+  margin-inline: auto;
+}
+
+.catalogo .section-heading {
+
+  max-width: 620px;
+
+  text-align: center;
+}
+
+.catalogo .section-heading p {
+
+  margin-inline: auto;
+}
+
+.catalogo .section-heading em {
+
+  color: var(--cor-secao, var(--pink));
+}
+
+
+/* ---------- CARROSSEL ---------- */
+
+/* SANGRIA TOTAL: 50% refere-se ao conteúdo da seção (100vw - 14vw),
+   então calc(50% - 50vw) resulta em -7vw de cada lado — exatamente
+   o padding da seção. O carrossel vai de borda a borda da tela. */
+.carrossel {
+
+  position: relative;            /* âncora das setas */
+
+  margin-inline: calc(50% - 50vw);
+}
+
+/* O trilho é o que rola. overflow-x: auto dá rolagem
+   nativa: dedo no celular, trackpad no notebook,
+   Shift + roda no mouse. As setas só empurram isso. */
+.carrossel-trilho {
+
+  display: flex;
+
+  gap: var(--card-gap);
+
+  overflow-x: auto;
+
+  /* "proximity", não "mandatory": o loop infinito reposiciona o
+     scrollLeft por JS, e o snap obrigatório brigaria com esse salto. */
+  scroll-snap-type: x proximity;
+
+  /* SEM scroll-behavior: smooth aqui, de propósito.
+     O salto do loop é feito com scrollLeft = valor, que seria
+     ANIMADO se esta propriedade existisse — e o truque apareceria.
+     A rolagem suave das setas vem do behavior:'smooth' no JS. */
+
+  /* ATENÇÃO: com overflow-x: auto o navegador trata o eixo Y
+     como "auto" também. Sem esta folga, o giro dos cards, a
+     elevação do hover e a sombra sólida seriam CORTADOS. */
+  padding: 36px 26px 46px;
+
+  scroll-padding-inline: 26px;   /* o snap respeita o padding */
+
+  /* Esconde a barra de rolagem: a navegação é pelas setas */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carrossel-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.carrossel .produto {
+
+  flex: 0 0 var(--card-w);       /* largura fixa, nunca encolhe */
+
+  scroll-snap-align: start;
+}
+
+
+/* ---------- SETAS ---------- */
+
+.carrossel-btn {
+
+  position: absolute;
+
+  top: 168px;                    /* na altura da foto do card */
+
+  z-index: 20;
+
+  width: 54px;
+
+  height: 54px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 2px solid var(--black);
+
+  border-radius: 50%;
+
+  background: var(--white);
+
+  font-family: var(--serif);
+
+  font-size: 30px;
+
+  line-height: 1;
+
+  padding-bottom: 4px;           /* centra opticamente o ‹ › */
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.carrossel-prev { left: 18px; }
+.carrossel-next { right: 18px; }
+
+@media (hover: hover) {
+
+  .carrossel-btn:hover {
+
+      background: var(--cor-secao, var(--pink));
+
+      transform: scale(1.1);
+  }
+}
+
+.carrossel-dica {
+
+  margin-top: 6px;
+
+  text-align: center;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  color: #999;
+}
+
+
+/* ---------- CARD DE PRODUTO ---------- */
+
+.produto {
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  transform: rotate(var(--giro, 0deg));
+
+  /* Antes era "transition: .3s", que vale para TODAS as propriedades.
+     Qualquer recálculo de layout virava animação de 0,3 s. */
+  transition: transform .3s ease, box-shadow .3s ease;
+
+  /* SEM overflow:hidden aqui — a etiqueta de preço fica
+     de propósito para fora e seria cortada. */
+}
+
+/* ESTA era a regra que mais incomodava no celular: ao tocar numa
+   pílula de tamanho, o :hover grudava no card inteiro, que subia
+   10px e ganhava sombra. Tocar em outro lugar soltava. Ida e volta
+   = o "piscar" do produto. */
+@media (hover: hover) {
+
+  .produto:hover {
+
+      transform: rotate(0deg) translateY(-10px);
+
+      box-shadow: 10px 10px 0 var(--black);
+  }
+}
+
+/* position:relative faz desta caixa a âncora do preço:
+   "bottom" passa a significar a base da FOTO, não do card. */
+.produto-imagem {
+
+  position: relative;
+
+  padding: 12px;                 /* afasta a foto da borda arredondada */
+
+  background: var(--white);
+
+  /* SEM altura fixa. A altura vem da proporção da foto (abaixo),
+     então a moldura acompanha a largura do card em qualquer tela. */
+}
+
+/* A proporção fica na PRÓPRIA imagem, não no container: assim ela é
+   exata, sem o padding entrar na conta. --proporcao-foto é injetada
+   pelo JS a partir da categoria (ver dados.js).
+   O 2º argumento do var() é a reserva, caso a categoria não declare. */
+.produto-imagem img {
+
+  width: 100%;
+
+  aspect-ratio: var(--proporcao-foto, 1 / 1);
+
+  height: auto;
+
+  object-fit: cover;
+
+  display: block;
+
+  border-radius: var(--raio-p);
+}
+
+/* Foto ausente vira textura listrada, não buraco branco.
+   Sem a <img>, o container não teria altura: a proporção
+   precisa ser repetida aqui. */
+.produto-imagem.sem-foto {
+
+  aspect-ratio: var(--proporcao-foto, 1 / 1);
+
+  border-radius: var(--raio-p);
+
+  background-image: repeating-linear-gradient(
+      45deg,
+      var(--cor-secao, var(--pink)) 0 10px,
+      var(--white) 10px 20px
+  );
+
+  opacity: .5;
+}
+
+/* O selo de preço fica na costura entre a foto e o texto:
+   dois terços sobre a imagem, um terço sobre o fundo claro. */
+.produto-preco {
+
+  position: absolute;
+
+  bottom: -28px;
+
+  right: 16px;
+
+  z-index: 5;                    /* sem isso o texto pintaria por cima */
+
+  min-width: 86px;
+
+  height: 86px;
+
+  padding: 0 8px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--cor-secao, var(--pink));
+
+  border: 2px solid var(--black);
+
+  font-family: var(--serif);
+
+  font-size: 17px;
+
+  font-weight: 800;
+
+  text-align: center;
+
+  line-height: 1;
+}
+
+.produto-conteudo {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 25px;
+
+  flex: 1;
+}
+
+.produto-tag {
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  font-weight: 800;
+
+  /* O selo maior desce mais sobre o texto: a tag recua
+     para a esquerda e nunca encosta nele. */
+  max-width: calc(100% - 80px);
+}
+
+.produto-conteudo h3 {
+
+  font-family: var(--serif);
+
+  font-size: 31px;
+
+  line-height: 1;
+}
+
+.produto-conteudo > p {
+
+  color: #666;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  /* Trava em 2 linhas: com 36 produtos, descrições de
+     tamanhos diferentes deixariam os cards desalinhados. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+.produto-opcoes {
+
+  margin-top: auto;              /* empurra opções e botão para o fim:
+                                    os botões alinham entre os cards */
+
+  padding-top: 8px;
+}
+
+.produto-rotulo {
+
+  display: block;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  color: #8a8a8a;
+
+  margin-bottom: 8px;
+}
+
+.pilulas {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-bottom: 18px;
+}
+
+/* A pílula vira a âncora do radio */
+.pilula {
+
+  position: relative;
+
+  display: inline-flex;
+}
+
+/* O radio continua existindo (teclado e leitor de tela precisam
+   dele), mas agora ocupa EXATAMENTE a área visível da pílula.
+
+   Antes ele era um ponto de tamanho zero com pointer-events:none.
+   O toque ia para o <label>, que repassava o foco ao radio — e o
+   navegador rolava o carrossel para "trazer à vista" esse ponto
+   invisível. Cada rolagem disparava o ajuste do loop infinito,
+   que rolava de novo: o laço que fazia o produto piscar. */
+.pilula input {
+
+  position: absolute;
+
+  inset: 0;
+
+  margin: 0;
+
+  opacity: 0;
+
+  appearance: none;
+
+  -webkit-appearance: none;
+
+  cursor: pointer;
+}
+
+.pilula span {
+
+  display: inline-block;
+
+  padding: 7px 14px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  /* Antes era "transition: .2s" = todas as propriedades */
+  transition: background .2s ease, color .2s ease;
+}
+
+/* "+" = irmão adjacente: o span logo depois de um input marcado */
+.pilula input:checked + span {
+
+  background: var(--black);
+
+  color: var(--white);
+}
+
+.pilula input:focus-visible + span {
+
+  outline: 3px solid var(--purple);
+
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   12. SOBRE
+========================================= */
+
+.about {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 100px;
+
+  align-items: center;
+}
+
+.about-image {
+
+  position: relative;
+}
+
+.image-frame {
+
+  width: 80%;
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  padding: 15px;
+
+  background: var(--white);
+
+  transform: rotate(-4deg);
+
+  position: relative;
+
+  box-shadow: 15px 15px 0 var(--purple);
+}
+
+.frame-foto {
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+
+  border-radius: var(--raio-p);
+
+  background: var(--pink-light);
+}
+
+.frame-foto img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.image-label {
+
+  position: absolute;
+
+  bottom: 30px;
+
+  left: -25px;
+
+  padding: 15px;
+
+  background: var(--pink);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio-p);
+
+  font-family: var(--serif);
+
+  font-size: 17px;
+
+  font-weight: 800;
+
+  line-height: .85;
+}
+
+.about-text h2 {
+
+  font-family: var(--serif);
+
+  font-size: clamp(46px, 6vw, 78px);
+
+  line-height: .92;
+
+  letter-spacing: -3px;
+
+  margin-bottom: 35px;
+}
+
+.about-text p {
+
+  color: #606060;
+
+  line-height: 1.8;
+
+  font-size: 15px;
+
+  margin-bottom: 20px;
+
+  max-width: 500px;
+}
+
+.about-text .button {
+
+  margin-top: 15px;
+}
+
+
+/* =========================================
+   13. FRASE
+========================================= */
+
+.statement {
+
+  padding: 130px 7%;
+
+  background: var(--purple);
+
+  border-top: 2px solid var(--black);
+
+  border-bottom: 2px solid var(--black);
+
+  text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.statement-inner {
+
+  max-width: 900px;
+
+  margin: auto;
+}
+
+.statement span {
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+
+  font-weight: 800;
+}
+
+.statement h2 {
+
+  font-family: var(--serif);
+
+  font-size: clamp(46px, 7vw, 95px);
+
+  line-height: .88;
+
+  letter-spacing: -4px;
+
+  margin-top: 25px;
+}
+
+
+/* =========================================
+   14. DEPOIMENTOS
+========================================= */
+
+.testimonial-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+}
+
+.testimonial {
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  padding: 35px;
+
+  min-height: 280px;
+
+  position: relative;
+
+  transform: rotate(-1deg);
+}
+
+.testimonial:nth-child(2) {
+
+  transform: rotate(2deg);
+
+  background: var(--pink);
+}
+
+.testimonial:nth-child(3) {
+
+  transform: rotate(-2deg);
+
+  background: var(--yellow);
+}
+
+.quote {
+
+  font-family: var(--serif);
+
+  font-size: 70px;
+
+  line-height: .5;
+
+  margin-bottom: 30px;
+}
+
+.testimonial p {
+
+  font-family: var(--serif);
+
+  font-size: 20px;
+
+  line-height: 1.3;
+}
+
+.testimonial strong {
+
+  display: block;
+
+  margin-top: 30px;
+
+  font-size: 11px;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   15. CHECKOUT
+========================================= */
+
+.checkout {
+
+  background: var(--pink);
+
+  border-top: 2px solid var(--black);
+
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 110px 7%;
+}
+
+.checkout-inner {
+
+  max-width: 1050px;
+
+  margin: auto;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.checkout-head {
+
+  text-align: center;
+
+  margin-bottom: 55px;
+}
+
+.checkout h2 {
+
+  font-family: var(--serif);
+
+  font-size: clamp(46px, 7vw, 90px);
+
+  line-height: .85;
+
+  letter-spacing: -4px;
+}
+
+.checkout h2 em {
+
+  color: var(--white);
+}
+
+.checkout-head p {
+
+  margin: 25px auto 0;
+
+  max-width: 450px;
+
+  line-height: 1.7;
+
+  font-size: 15px;
+}
+
+.checkout-sticker {
+
+  position: absolute;
+
+  width: 190px;
+
+  height: 190px;
+
+  border-radius: 50%;
+
+  background: var(--yellow);
+
+  border: 2px solid var(--black);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transform: rotate(-15deg);
+
+  left: 4%;
+
+  top: 70px;
+
+  font-family: var(--serif);
+
+  z-index: 1;
+}
+
+.checkout-sticker span {
+  font-size: 18px;
+}
+
+.checkout-sticker strong {
+
+  font-size: 34px;
+
+  line-height: .9;
+}
+
+.checkout-grid {
+
+  display: grid;
+
+  grid-template-columns: 1.3fr 1fr;
+
+  gap: 25px;
+
+  align-items: start;
+}
+
+.checkout-form,
+.checkout-resumo {
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  padding: 30px;
+
+  box-shadow: 8px 8px 0 var(--black);
+}
+
+.checkout-form {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.campo {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.campo label {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio-p);
+
+  background: var(--cream);
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  color: var(--black);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+/* outline:none só é aceitável com outro indicador no lugar */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+
+  outline: none;
+
+  background: white;
+
+  box-shadow: 4px 4px 0 var(--purple);
+}
+
+.campo-erro {
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  color: #c2185b;
+
+  min-height: 1em;               /* reserva a altura: não empurra o layout */
+}
+
+.campo.invalido input,
+.campo.invalido select {
+
+  border-color: #c2185b;
+}
+
+.checkout-nota {
+
+  font-size: 11px;
+
+  color: #777;
+
+  text-align: center;
+}
+
+.checkout-resumo h3 {
+
+  font-family: var(--serif);
+
+  font-size: 28px;
+
+  padding-bottom: 15px;
+
+  margin-bottom: 15px;
+
+  border-bottom: 2px solid var(--black);
+}
+
+.resumo-linha {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  font-size: 13px;
+
+  padding: 9px 0;
+}
+
+.resumo-linha span {
+  color: #555;
+}
+
+.resumo-linha em {
+
+  font-style: normal;
+
+  color: #999;
+}
+
+.resumo-vazio {
+
+  font-size: 13px;
+
+  color: #888;
+}
+
+.resumo-total {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 18px;
+
+  padding-top: 18px;
+
+  border-top: 2px solid var(--black);
+}
+
+.resumo-total span {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.resumo-total strong {
+
+  font-family: var(--serif);
+
+  font-size: 30px;
+}
+
+
+/* =========================================
+   16. RODAPÉ
+========================================= */
+
+footer {
+
+  min-height: 170px;
+
+  padding: 50px 7%;
+
+  background: var(--black);
+
+  color: white;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 25px;
+
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  color: white;
+}
+
+.footer-logo small {
+  text-align: left;
+}
+
+footer p,
+.social {
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   17. CARRINHO LATERAL
+========================================= */
+
+.overlay {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 150;
+
+  background: rgba(23, 23, 23, .5);
+
+  opacity: 0;
+
+  visibility: hidden;            /* só opacity deixaria uma camada
+                                    invisível interceptando cliques */
+
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.overlay.ativo {
+
+  opacity: 1;
+
+  visibility: visible;
+}
+
+/* Animar transform roda na GPU; animar "right" trava no celular */
+.carrinho {
+
+  position: fixed;
+
+  top: 0;
+
+  right: 0;
+
+  z-index: 160;
+
+  width: min(420px, 100%);
+
+  height: 100dvh;                /* dvh desconta a barra do navegador mobile */
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: var(--cream);
+
+  border-left: 2px solid var(--black);
+
+  transform: translateX(100%);
+
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.carrinho.ativo {
+
+  transform: translateX(0);
+}
+
+.carrinho-topo {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 22px 26px;
+
+  border-bottom: 2px solid var(--black);
+}
+
+.carrinho-topo h2 {
+
+  font-family: var(--serif);
+
+  font-size: 28px;
+
+  letter-spacing: -1px;
+}
+
+.carrinho-fechar {
+
+  width: 40px;
+
+  height: 40px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 50%;
+
+  background: var(--white);
+
+  font-size: 20px;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.carrinho-itens {
+
+  flex: 1;
+
+  overflow-y: auto;              /* a lista rola; topo e rodapé ficam fixos */
+
+  padding: 22px 26px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.carrinho-vazio {
+
+  margin: auto 0;
+
+  text-align: center;
+
+  color: #999;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+.carrinho-item {
+
+  display: grid;
+
+  grid-template-columns: 62px 1fr auto;
+
+  gap: 14px;
+
+  align-items: center;
+
+  padding: 12px;
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio-p);
+}
+
+/* Aqui o overflow É necessário: a foto preenche a miniatura
+   inteira, sem padding, então encosta na borda arredondada. */
+.carrinho-item-foto {
+
+  width: 62px;
+
+  height: 62px;
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio-p);
+
+  background: var(--pink-light);
+
+  overflow: hidden;
+}
+
+.carrinho-item-foto img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.carrinho-item-nome {
+
+  font-family: var(--serif);
+
+  font-size: 18px;
+
+  line-height: 1;
+}
+
+.carrinho-item-opcao {
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  color: #888;
+
+  margin-top: 4px;
+}
+
+.carrinho-item-preco {
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  margin-top: 5px;
+}
+
+.carrinho-item-controles {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+}
+
+.qtd-btn {
+
+  width: 28px;
+
+  height: 28px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 50%;
+
+  background: var(--cream);
+
+  font-size: 14px;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+
+  .qtd-btn:hover {
+      background: var(--pink);
+  }
+}
+
+.qtd-valor {
+
+  min-width: 22px;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.carrinho-rodape {
+
+  padding: 22px 26px;
+
+  border-top: 2px solid var(--black);
+
+  background: var(--white);
+}
+
+.carrinho-linha {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 6px;
+}
+
+.carrinho-linha span {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.carrinho-linha strong {
+
+  font-family: var(--serif);
+
+  font-size: 30px;
+}
+
+.carrinho-aviso {
+
+  font-size: 11px;
+
+  color: #888;
+
+  margin-bottom: 16px;
+}
+
+
+/* =========================================
+   18. RESPONSIVO
+========================================= */
+
+@media (max-width: 980px) {
+
+  nav {
+
+      display: none;
+
+      position: absolute;
+
+      top: 90px;
+
+      left: 0;
+
+      right: 0;
+
+      flex-direction: column;
+
+      gap: 0;
+
+      padding: 10px 7% 25px;
+
+      background: var(--cream);
+
+      border-bottom: 2px solid var(--black);
+  }
+
+  nav.aberto {
+      display: flex;
+  }
+
+  nav a {
+
+      padding: 14px 0;
+
+      border-bottom: 1px solid rgba(0,0,0,.1);
+  }
+
+  .menu-icon {
+      display: block;
+  }
+
+  .hero {
+
+      grid-template-columns: 1fr;
+
+      padding-top: 70px;
+
+      gap: 40px;
+  }
+
+  .hero-visual {
+
+      margin-top: 10px;
+  }
+
+  .about {
+
+      grid-template-columns: 1fr;
+
+      gap: 70px;
+  }
+
+  .image-frame {
+
+      width: 90%;
+
+      margin: auto;
+  }
+
+  .testimonial-grid {
+
+      grid-template-columns: 1fr;
+  }
+
+  .checkout-grid {
+
+      grid-template-columns: 1fr;
+  }
+
+  /* No celular o resumo sobe: ninguém preenche campos às cegas */
+  .checkout-resumo {
+
+      order: -1;
+  }
+
+  .checkout-sticker {
+
+      width: 130px;
+
+      height: 130px;
+
+      left: -25px;
+
+      top: 30px;
+
+      opacity: .75;
+  }
+
+  .checkout-sticker span  { font-size: 13px; }
+  .checkout-sticker strong { font-size: 22px; }
+
+  .heart-2 { display: none; }
+}
+
+
+@media (max-width: 620px) {
+
+  .navbar {
+
+      height: 76px;
+
+      padding: 0 6%;
+  }
+
+  nav {
+      top: 76px;
+  }
+
+  .logo span {
+      font-size: 24px;
+  }
+
+  .cart-button {
+
+      height: 40px;
+
+      padding: 0 14px;
+
+      font-size: 9px;
+  }
+
+  .hero {
+
+      padding: 50px 6% 70px;
+  }
+
+  /* clamp(56px...) sempre caía no mínimo de 56px no celular,
+     e "ponto a ponto." estourava a largura da tela.
+     Aqui o tamanho volta a acompanhar a largura real. */
+  .hero h1 {
+
+      font-size: clamp(38px, 11vw, 54px);
+
+      letter-spacing: -2px;
+  }
+
+  .hero-text > p {
+
+      font-size: 14px;
+
+      margin-top: 24px;
+  }
+
+  .hero-buttons .button {
+      width: 100%;
+  }
+
+  /* As menores somem: viram sujeira em tela pequena */
+  .estrelas {
+      inset: -30px -10px 0 -10px;
+  }
+
+  .e2, .e6 { display: none; }
+
+  .e1 { --s: 32px; }
+  .e5 { --s: 26px; }
+
+  .section {
+
+      padding: 70px 6%;
+  }
+
+  /* Alvo de toque: o dedo precisa de ~44px.
+     7px de padding dava 30px de altura — difícil de acertar. */
+  .pilula span {
+
+      padding: 11px 17px;
+
+      font-size: 12px;
+  }
+
+  .qtd-btn {
+
+      width: 34px;
+
+      height: 34px;
+
+      font-size: 16px;
+  }
+
+  .carrinho-item {
+
+      grid-template-columns: 54px 1fr auto;
+  }
+
+  .carrinho-item-foto {
+
+      width: 54px;
+
+      height: 54px;
+  }
+
+  .section-heading {
+
+      margin-bottom: 40px;
+  }
+
+  .section-heading h2 {
+
+      font-size: clamp(34px, 10vw, 46px);
+
+      letter-spacing: -2px;
+  }
+
+  .section-heading p {
+
+      font-size: 14px;
+
+      margin-top: 18px;
+  }
+
+  /* No celular o card ocupa 78%: a sobra mostra o próximo,
+     o que avisa sem palavras que dá para arrastar. */
+  :root {
+      --card-gap: 18px;
+  }
+
+  .carrossel .produto {
+
+      flex: 0 0 78%;
+  }
+
+  .carrossel-trilho {
+
+      padding: 30px 16px 38px;
+
+      scroll-padding-inline: 16px;
+  }
+
+  /* Setas somem: no toque o arraste é natural e elas
+     cobririam boa parte do card. */
+  .carrossel-btn {
+      display: none;
+  }
+
+  .produto {
+
+      transform: rotate(0deg);   /* sem giro: o espaço é curto */
+  }
+
+  .produto-preco {
+
+      width: 76px;
+
+      height: 76px;
+
+      min-width: 76px;
+
+      font-size: 15px;
+
+      bottom: -24px;             /* mesma proporção de sobreposição */
+  }
+
+  .image-frame {
+      width: 100%;
+  }
+
+  .statement {
+
+      padding: 90px 6%;
+  }
+
+  .statement h2 {
+
+      font-size: clamp(34px, 10vw, 46px);
+
+      letter-spacing: -2px;
+  }
+
+  .checkout {
+
+      padding: 90px 6%;
+  }
+
+  .checkout h2 {
+
+      font-size: clamp(36px, 11vw, 48px);
+
+      letter-spacing: -2px;
+  }
+
+  .checkout-form,
+  .checkout-resumo {
+
+      padding: 22px;
+
+      box-shadow: 5px 5px 0 var(--black);
+  }
+
+  .sticker { display: none; }
+
+  footer {
+
+      flex-direction: column;
+
+      gap: 28px;
+
+      align-items: flex-start;
+  }
+
+  .social {
+      line-height: 2;
+  }
+}
+
+
+/* =========================================
+   19. TELAS BEM ESTREITAS (ate 400px)
+   Celulares pequenos: iPhone SE, Android basico.
+========================================= */
+
+@media (max-width: 400px) {
+
+  .navbar {
+
+      padding: 0 5%;
+
+      gap: 12px;
+  }
+
+  .logo span {
+      font-size: 21px;
+  }
+
+  .logo small {
+      font-size: 7px;
+      letter-spacing: 2px;
+  }
+
+  .cart-button {
+
+      height: 38px;
+
+      padding: 0 11px;
+
+      gap: 7px;
+
+      font-size: 8px;
+
+      letter-spacing: 1px;
+  }
+
+  .section {
+
+      padding: 60px 5%;
+  }
+
+  /* Card mais largo: sobra menos para o proximo, mas o
+     conteudo de dentro respira. */
+  .carrossel .produto {
+
+      flex: 0 0 86%;
+  }
+
+  .carrossel-trilho {
+
+      padding: 28px 12px 36px;
+
+      scroll-padding-inline: 12px;
+  }
+
+  .produto-conteudo {
+
+      padding: 20px;
+  }
+
+  .produto-conteudo h3 {
+
+      font-size: 27px;
+  }
+
+  .produto-preco {
+
+      width: 68px;
+
+      height: 68px;
+
+      min-width: 68px;
+
+      font-size: 13px;
+
+      bottom: -22px;
+  }
+
+  .produto-tag {
+
+      max-width: calc(100% - 64px);
+  }
+
+  /* O adesivo amarelo cobria o titulo do checkout */
+  .checkout-sticker {
+
+      display: none;
+  }
+
+  .carrinho-topo h2 {
+      font-size: 24px;
+  }
+
+  .carrinho-linha strong,
+  .resumo-total strong {
+
+      font-size: 25px;
+  }
+}
+
+
+/* Respeita quem desligou animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+
+      animation-duration: .01ms !important;
+
+      animation-iteration-count: 1 !important;
+
+      transition-duration: .01ms !important;
+
+      scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================
+   20. ESTADOS DE CARREGAMENTO E DEMO
+   Telas que antes não existiam: os dados agora chegam
+   pela rede, então carregando e erro são estados reais.
+========================================= */
+
+.catalogo-estado {
+
+  grid-column: 1 / -1;
+
+  padding: 70px 20px;
+
+  text-align: center;
+
+  font-size: 14px;
+
+  letter-spacing: 1px;
+
+  color: #999;
+}
+
+.catalogo-erro p {
+
+  margin-bottom: 20px;
+
+  color: #c2185b;
+
+  font-weight: 700;
+}
+
+.catalogo-erro .button {
+
+  width: auto;
+
+  margin-inline: auto;
+}
+
+/* ---------- Faixa de demonstração ---------- */
+
+.faixa-demo {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  right: 0;
+
+  z-index: 200;
+
+  padding: 9px 16px;
+
+  background: var(--black);
+
+  color: var(--white);
+
+  text-align: center;
+
+  font-size: 11px;
+
+  letter-spacing: .5px;
+}
+
+.faixa-demo strong {
+
+  color: var(--pink);
+
+  text-transform: uppercase;
+
+  letter-spacing: 2px;
+}
+
+/* A navbar é sticky no topo: ela precisa descer o tamanho da faixa */
+.tem-faixa-demo .navbar {
+
+  top: 34px;
+}
+
+.tem-faixa-demo {
+
+  padding-top: 34px;
+}
+
+/* ---------- Confirmação do pedido ---------- */
+
+.confirmacao {
+
+  max-width: 520px;
+
+  margin-inline: auto;
+
+  padding: 44px 32px;
+
+  text-align: center;
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  box-shadow: 8px 8px 0 var(--black);
+}
+
+.confirmacao-selo {
+
+  width: 64px;
+
+  height: 64px;
+
+  margin: 0 auto 20px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 2px solid var(--black);
+
+  border-radius: 50%;
+
+  background: var(--yellow);
+
+  font-size: 30px;
+
+  line-height: 1;
+}
+
+.confirmacao h3 {
+
+  font-family: var(--serif);
+
+  font-size: 30px;
+
+  margin-bottom: 10px;
+}
+
+.confirmacao-codigo {
+
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  padding: 7px 18px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  background: var(--cream);
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.confirmacao p {
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  color: #555;
+}
+
+.confirmacao .button {
+
+  margin-top: 24px;
+}
+
+/* Opção sem estoque continua visível, mas não clicável */
+.pilula input:disabled + span {
+
+  opacity: .3;
+
+  cursor: not-allowed;
+
+  text-decoration: line-through;
+}

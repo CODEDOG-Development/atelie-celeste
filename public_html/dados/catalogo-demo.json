@@ -1,0 +1,893 @@
+{
+  "gerado_em": "2026-11-29",
+  "modo": "demo",
+  "categorias": [
+    {
+      "slug": "camiseta",
+      "nome": "Camiseta",
+      "destaque": "bordada.",
+      "etiqueta": "PEÇA 01",
+      "chamada": "Algodão penteado 30.1, bordado no peito ou nas costas.",
+      "rotulo_opcao": "Tamanho",
+      "cor": "#ed8bbd",
+      "fundo": "transparent",
+      "proporcao_foto": "1 / 1",
+      "produtos": [
+        {
+          "sku": "cam-01",
+          "nome": "Vintage Vibes",
+          "descricao": "Buquê bordado no lado esquerdo do peito.",
+          "preco_centavos": 8990,
+          "foto": "cam-01.jpeg",
+          "giro": -1.5,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-02",
+          "nome": "Cat Lady",
+          "descricao": "Ramo bordado em degradê, ponto cheio.",
+          "preco_centavos": 9490,
+          "foto": "cam-02.jpeg",
+          "giro": 1.2,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-03",
+          "nome": "Black Cat",
+          "descricao": "Sua inicial em serifa clássica. Personalizável.",
+          "preco_centavos": 7990,
+          "foto": "cam-03.jpeg",
+          "giro": -1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-04",
+          "nome": "Compartilhando o Amor",
+          "descricao": "Fases da lua bordadas em linha metálica.",
+          "preco_centavos": 9990,
+          "foto": "cam-04.jpeg",
+          "giro": 1.5,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-05",
+          "nome": "Made in the 90s",
+          "descricao": "Girassol grande bordado nas costas.",
+          "preco_centavos": 9290,
+          "foto": "cam-05.jpeg",
+          "giro": -1.2,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-06",
+          "nome": "Dragão",
+          "descricao": "Par de borboletas em ponto matiz.",
+          "preco_centavos": 8790,
+          "foto": "cam-06.jpeg",
+          "giro": 1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-07",
+          "nome": "Estrela Vespertina",
+          "descricao": "Ramos de lavanda na barra da manga.",
+          "preco_centavos": 8990,
+          "foto": "cam-07.jpeg",
+          "giro": -1.4,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-08",
+          "nome": "Merry Christmas",
+          "descricao": "Bordado colorido com fio brilhante.",
+          "preco_centavos": 10490,
+          "foto": "cam-08.jpeg",
+          "giro": 1.3,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-09",
+          "nome": "Folhagem",
+          "descricao": "Folhas em tom sobre tom, discreto.",
+          "preco_centavos": 8490,
+          "foto": "cam-09.jpeg",
+          "giro": -1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-10",
+          "nome": "Nerd",
+          "descricao": "Seu signo bordado em linha prateada.",
+          "preco_centavos": 9790,
+          "foto": "cam-10.jpeg",
+          "giro": 1.5,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-11",
+          "nome": "Felicidade",
+          "descricao": "Gato espiando o bolso. Ponto cheio.",
+          "preco_centavos": 9490,
+          "foto": "cam-11.jpeg",
+          "giro": -1.3,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "cam-12",
+          "nome": "Keep Growing",
+          "descricao": "Coração com fita bordada, estilo anos 90.",
+          "preco_centavos": 8290,
+          "foto": "cam-12.jpeg",
+          "giro": 1.1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "moletom",
+      "nome": "Moletom",
+      "destaque": "quentinho.",
+      "etiqueta": "PEÇA 02",
+      "chamada": "Moletom flanelado, bordado resistente a lavagens.",
+      "rotulo_opcao": "Tamanho",
+      "cor": "#9ca8d0",
+      "fundo": "#f1eff8",
+      "proporcao_foto": "1 / 1",
+      "produtos": [
+        {
+          "sku": "mol-01",
+          "nome": "Black Cat",
+          "descricao": "Paisagem em ponto matiz no peito. Com capuz.",
+          "preco_centavos": 19990,
+          "foto": "mol-01.jpeg",
+          "giro": 1.2,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-02",
+          "nome": "Nerd",
+          "descricao": "Montanhas bordadas nas costas, linha fosca.",
+          "preco_centavos": 20990,
+          "foto": "mol-02.jpeg",
+          "giro": -1.5,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-03",
+          "nome": "Twilight",
+          "descricao": "Flores bordadas na borda do capuz.",
+          "preco_centavos": 21990,
+          "foto": "mol-03.jpeg",
+          "giro": 1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-04",
+          "nome": "99 Ovelhas",
+          "descricao": "Urso bordado no peito, acabamento macio.",
+          "preco_centavos": 18990,
+          "foto": "mol-04.jpeg",
+          "giro": -1.2,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-05",
+          "nome": "Caminhando Com Jesus",
+          "descricao": "Ramo em fio dourado, gola careca.",
+          "preco_centavos": 20490,
+          "foto": "mol-05.jpeg",
+          "giro": 1.4,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-06",
+          "nome": "Bilbo House",
+          "descricao": "Céu bordado nas costas, bordado denso.",
+          "preco_centavos": 22990,
+          "foto": "mol-06.jpeg",
+          "giro": -1,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-07",
+          "nome": "Cereja",
+          "descricao": "Suas iniciais em serifa. Personalizável.",
+          "preco_centavos": 17990,
+          "foto": "mol-07.jpeg",
+          "giro": 1.3,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-08",
+          "nome": "Caminhe com o Senhor",
+          "descricao": "Retrato do seu pet bordado a partir de foto.",
+          "preco_centavos": 23990,
+          "foto": "mol-08.jpeg",
+          "giro": -1.4,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-09",
+          "nome": "Amora",
+          "descricao": "Fileira de margaridas na altura do peito.",
+          "preco_centavos": 19490,
+          "foto": "mol-09.jpeg",
+          "giro": 1.1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-10",
+          "nome": "Onda",
+          "descricao": "Onda estilizada em azul, ponto cheio.",
+          "preco_centavos": 19990,
+          "foto": "mol-10.jpeg",
+          "giro": -1.2,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-11",
+          "nome": "Coração Bordado",
+          "descricao": "Coração pequeno no lado esquerdo.",
+          "preco_centavos": 18490,
+          "foto": "mol-11.jpeg",
+          "giro": 1.5,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "mol-12",
+          "nome": "Inverno",
+          "descricao": "Flocos de neve em branco sobre linha azul.",
+          "preco_centavos": 21490,
+          "foto": "mol-12.jpeg",
+          "giro": -1.1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            },
+            {
+              "valor": "GG",
+              "estoque": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ecobag",
+      "nome": "Ecobag",
+      "destaque": "bordada.",
+      "etiqueta": "PEÇA 03",
+      "chamada": "Lona de algodão cru, alça reforçada e bordado feito com carinho.",
+      "rotulo_opcao": "Tamanho",
+      "cor": "#f1df91",
+      "fundo": "transparent",
+      "proporcao_foto": "4 / 5",
+      "produtos": [
+        {
+          "sku": "eco-01",
+          "nome": "Stich",
+          "descricao": "Frutas e legumes bordados em lona crua.",
+          "preco_centavos": 6990,
+          "foto": "eco-01.jpeg",
+          "giro": 1.2,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-02",
+          "nome": "Natalino",
+          "descricao": "Ervas bordadas em verde, alça reforçada.",
+          "preco_centavos": 7490,
+          "foto": "eco-02.jpeg",
+          "giro": -1.5,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-03",
+          "nome": "Natalino",
+          "descricao": "Girassol grande no centro da bolsa.",
+          "preco_centavos": 7290,
+          "foto": "eco-03.jpeg",
+          "giro": 1,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-04",
+          "nome": "Natal Grinch",
+          "descricao": "Sua inicial bordada em bloco. Personalizável.",
+          "preco_centavos": 6490,
+          "foto": "eco-04.jpeg",
+          "giro": -1.2,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-05",
+          "nome": "Amor da Sua Vida",
+          "descricao": "Gato espiando por dentro da bolsa.",
+          "preco_centavos": 7690,
+          "foto": "eco-05.jpeg",
+          "giro": 1.4,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-06",
+          "nome": "God is Good",
+          "descricao": "Ramo de limões em ponto cheio.",
+          "preco_centavos": 7190,
+          "foto": "eco-06.jpeg",
+          "giro": -1,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-07",
+          "nome": "Borboleta",
+          "descricao": "Conchas e ondas bordadas em azul.",
+          "preco_centavos": 6990,
+          "foto": "eco-07.jpeg",
+          "giro": 1.3,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-08",
+          "nome": "Flores",
+          "descricao": "Trio de cogumelos, bordado denso.",
+          "preco_centavos": 7490,
+          "foto": "eco-08.jpeg",
+          "giro": -1.4,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-09",
+          "nome": "Minas Uai",
+          "descricao": "Lettering bordado com a frase que você escolher.",
+          "preco_centavos": 7990,
+          "foto": "eco-09.jpeg",
+          "giro": 1.1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-10",
+          "nome": "Good Vibes",
+          "descricao": "Fases da lua em linha metálica.",
+          "preco_centavos": 7290,
+          "foto": "eco-10.jpeg",
+          "giro": -1.3,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-11",
+          "nome": "Jeito Mineiro",
+          "descricao": "Composição floral que cobre a frente inteira.",
+          "preco_centavos": 8490,
+          "foto": "eco-11.jpeg",
+          "giro": 1.5,
+          "opcoes": [
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        },
+        {
+          "sku": "eco-12",
+          "nome": "Clube do Cansaço",
+          "descricao": "Retrato do seu pet bordado a partir de foto.",
+          "preco_centavos": 8990,
+          "foto": "eco-12.jpeg",
+          "giro": -1.1,
+          "opcoes": [
+            {
+              "valor": "P",
+              "estoque": 10
+            },
+            {
+              "valor": "M",
+              "estoque": 10
+            },
+            {
+              "valor": "G",
+              "estoque": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

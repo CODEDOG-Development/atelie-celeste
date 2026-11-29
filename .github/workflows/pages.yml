@@ -1,0 +1,67 @@
+# ============================================================
+#  Publica a demonstração no GitHub Pages
+#
+#  O site mora em public_html/, mas o Pages só aceita a raiz do
+#  repositório ou /docs. Em vez de duplicar a pasta, esta ação
+#  monta o artefato e publica.
+#
+#  Para ligar, uma vez:
+#  Settings -> Pages -> Source: "GitHub Actions"
+# ============================================================
+
+name: Publicar demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # permite publicar manualmente pelo painel
+
+# Permissões mínimas necessárias. O padrão do GitHub é mais amplo;
+# reduzir é boa prática mesmo num repositório pequeno.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Dois pushes seguidos: cancela a publicação antiga em vez de
+# enfileirar e correr o risco de a mais velha sobrescrever.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Montar o artefato
+        run: |
+          mkdir -p _site
+          cp -r public_html/. _site/
+
+          # O Pages não executa PHP: serviria o código como texto.
+          # Fora também o .htaccess, que é do Apache e aqui não vale.
+          find _site -name "*.php" -type f -delete
+          find _site -name ".htaccess" -type f -delete
+
+          echo "--- conteúdo publicado ---"
+          find _site -type f | sort
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4

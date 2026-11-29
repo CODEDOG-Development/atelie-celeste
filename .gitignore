@@ -1,45 +1,72 @@
 # ============================================================
-#  NUNCA versionar — segredos
-#  Esta é a parte mais importante do arquivo.
+#  .gitignore — Ateliê Celeste
+#
+#  Este arquivo precisa existir ANTES do primeiro commit.
+#  Depois que um segredo entra no histórico, tirar dele exige
+#  reescrever o histórico E trocar todas as credenciais.
 # ============================================================
+
+# ---------- SEGREDOS — nunca, em hipótese alguma ----------
 app/config.php
-app/*.log
-app/erros.log
+app/*.local.php
 .env
 .env.*
 *.pem
 *.key
 
-# ============================================================
-#  Dados e uploads do cliente
-# ============================================================
+# O config.exemplo.php VAI para o repositório de propósito:
+# ele mostra quais chaves existem, sem expor nenhum valor.
+!app/config.exemplo.php
+
+# ---------- Logs e arquivos gerados ----------
+app/erros.log
+*.log
+error_log
+
+# ---------- Fotos dos produtos ----------
+# As fotos do catálogo VÃO para o repositório: sem elas a
+# demonstração do GitHub Pages fica com molduras listradas.
+# Mantenha cada uma abaixo de 200 KB (1000px, qualidade 75).
+#
+# O que fica de fora é o que o painel admin gravar em produção:
+# esses arquivos nascem no servidor e não devem voltar para cá.
 public_html/img/produtos/*
 !public_html/img/produtos/.htaccess
 !public_html/img/produtos/.gitkeep
-banco/*.dump.sql
-banco/backup*.sql
+!public_html/img/produtos/*.jpeg
+!public_html/img/produtos/*.jpg
+!public_html/img/produtos/*.webp
+!public_html/img/produtos/*.png
 
-# ============================================================
-#  Instalador — nunca deve viver em repositório público
-#  (fica só na sua máquina e é apagado do servidor após o uso)
-# ============================================================
-# public_html/instalar.php
+# Idem para as fotos do topo e da seção Sobre
+!public_html/img/*.jpeg
+!public_html/img/*.jpg
+!public_html/img/*.webp
 
-# ============================================================
-#  Lixo de editor e sistema
-# ============================================================
-.vscode/
-.idea/
-*.code-workspace
+# ---------- Dumps de banco ----------
+# O schema.sql vai; backups com dados de clientes, não.
+*.sql.gz
+backup*.sql
+dump*.sql
+
+# ---------- Dependências ----------
+/vendor/
+/node_modules/
+composer.lock
+
+# ---------- Sistema operacional ----------
 Thumbs.db
 desktop.ini
 .DS_Store
-*~
-*.bak
-*.old
+$RECYCLE.BIN/
 
-# ============================================================
-#  Dependências (quando houver Composer, na Fase 6)
-# ============================================================
-/vendor/
-composer.lock
+# ---------- Editores ----------
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- FTP / deploy ----------
+.ftpconfig
+sftp-config.json
+deploy.conf
