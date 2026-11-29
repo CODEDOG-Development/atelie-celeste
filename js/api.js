@@ -41,16 +41,35 @@ const API = (() => {
   const MODO = detectarModo();
 
   /* ---------- Caminho base ----------
-     No GitHub Pages o site mora em /nome-do-repositorio/, não na
-     raiz. Sem isso, /dados/catalogo-demo.json daria 404.         */
-  function base() {
-    if (MODO !== 'demo') return '';
 
-    const partes = location.pathname.split('/').filter(Boolean);
-    // Em usuario.github.io/atelie-celeste/ a primeira parte é o repo
-    return location.hostname.endsWith('github.io') && partes.length
-      ? '/' + partes[0]
-      : '';
+     O site pode estar na raiz do domínio (atelieceleste.com.br/),
+     numa subpasta do GitHub Pages (usuario.github.io/atelie-celeste/)
+     ou dentro de public_html. Chutar pela URL da página erra em
+     algum desses casos.
+
+     A pista confiável é onde ESTE PRÓPRIO ARQUIVO está. Como ele
+     mora em <raiz-do-site>/js/api.js, subir um nível a partir do
+     src dá a raiz, qualquer que seja a hospedagem.
+
+        /js/api.js                  -> base ''
+        /atelie-celeste/js/api.js   -> base '/atelie-celeste'
+
+     document.currentScript só existe durante a execução inicial do
+     script, por isso o valor é capturado agora e guardado. */
+  const BASE = (() => {
+    const src = document.currentScript?.src;
+    if (!src) return '';
+
+    try {
+      // new URL('..', '.../atelie-celeste/js/api.js') -> '.../atelie-celeste/'
+      return new URL('..', src).pathname.replace(/\/$/, '');
+    } catch {
+      return '';
+    }
+  })();
+
+  function base() {
+    return BASE;
   }
 
   /* ---------- Busca com timeout ----------
