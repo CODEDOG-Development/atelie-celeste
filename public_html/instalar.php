@@ -20,10 +20,17 @@ require_once __DIR__ . '/../app/seguranca.php';
 iniciar_app();
 iniciar_sessao();
 
-$erros    = [];
-$avisos   = [];
-$sucesso  = null;
-$jaExiste = false;
+/* Duas listas separadas, de propósito.
+   $erros       = problema de ambiente (falta extensão, falta tabela).
+                  Enquanto houver um, nem faz sentido mostrar o formulário.
+   $errosForm   = o que o usuário digitou errado.
+                  O formulário PRECISA reaparecer, com o erro em cima.
+   Misturar as duas faz o formulário sumir a cada digitação errada. */
+$erros     = [];
+$errosForm = [];
+$avisos    = [];
+$sucesso   = null;
+$jaExiste  = false;
 
 /* ---------- 1. Requisitos do servidor ---------- */
 $checagens = [
@@ -82,23 +89,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$erros && !$jaExiste) {
     $erroSenha = null;
 
     if (mb_strlen($nome) < 3) {
-        $erros[] = 'Informe o nome completo.';
+        $errosForm[] = 'Informe o nome completo.';
     }
     if ($email === null) {
-        $erros[] = 'E-mail inválido.';
+        $errosForm[] = 'E-mail inválido.';
     }
     if (!senha_e_forte($senha, $erroSenha)) {
-        $erros[] = $erroSenha;
+        $errosForm[] = (string) $erroSenha;
     }
 
-    if (!$erros) {
-        executar(
-            'INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)',
-            [$nome, $email, criar_hash_senha($senha)]
-        );
+    if (!$errosForm) {
+        try {
+            executar(
+                'INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)',
+                [$nome, $email, criar_hash_senha($senha)]
+            );
 
-        $sucesso  = 'Usuário criado. Agora APAGUE este arquivo do servidor.';
-        $jaExiste = true;
+            $sucesso  = 'Usuário criado. Agora APAGUE este arquivo do servidor.';
+            $jaExiste = true;
+
+        } catch (PDOException $e) {
+            // 23000 = violação de chave UNIQUE (e-mail repetido).
+            // Sem este catch, o visitante veria o erro cru do MySQL.
+            $errosForm[] = ($e->getCode() === '23000')
+                ? 'Esse e-mail já está cadastrado.'
+                : 'Não foi possível criar o usuário. Veja app/erros.log.';
+
+            registrar_erro('Falha ao criar usuário no instalador', $e);
+        }
     }
 }
 
@@ -173,6 +191,10 @@ $tudoOk = empty($erros);
     <div class="alerta erro"><?= e($x) ?></div>
   <?php endforeach; ?>
 
+  <?php foreach ($errosForm as $x): ?>
+    <div class="alerta erro"><?= e($x) ?></div>
+  <?php endforeach; ?>
+
   <?php if ($sucesso): ?>
     <div class="alerta bom">
       <strong><?= e($sucesso) ?></strong><br>
@@ -191,11 +213,16 @@ $tudoOk = empty($erros);
     <form method="post" autocomplete="off">
       <?= csrf_campo() ?>
 
+      <!-- value= devolve o que foi digitado: errar a senha não
+           pode obrigar a redigitar nome e e-mail.
+           A senha, essa sim, nunca volta preenchida. -->
       <label for="nome">Nome</label>
-      <input type="text" id="nome" name="nome" required maxlength="120">
+      <input type="text" id="nome" name="nome" required maxlength="120"
+             value="<?= e($_POST['nome'] ?? '') ?>">
 
       <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" required maxlength="190">
+      <input type="email" id="email" name="email" required maxlength="190"
+             value="<?= e($_POST['email'] ?? '') ?>">
 
       <label for="senha">Senha (mín. 10, com maiúscula, minúscula e número)</label>
       <input type="password" id="senha" name="senha" required minlength="10">

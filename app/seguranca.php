@@ -42,6 +42,15 @@ function enviar_cabecalhos_seguranca(): void
     // CSP: lista do que a página pode carregar. É a defesa mais forte
     // contra XSS — mesmo que um script estranho entre no HTML, o
     // navegador se recusa a executá-lo se a origem não estiver aqui.
+    //
+    // ATENÇÃO para a Fase 4: "script-src 'self'" bloqueia TAMBÉM os
+    // atributos inline do HTML atual, como onerror="this.remove()"
+    // e onload="...". Isso é proposital — atributo inline é
+    // exatamente o vetor que o CSP existe para fechar.
+    //
+    // A migração correta é mover esses handlers para o app.js
+    // (addEventListener), NÃO acrescentar 'unsafe-inline' aqui.
+    // 'unsafe-inline' em script-src anula a proteção inteira.
     $csp = implode('; ', [
         "default-src 'self'",
         "script-src 'self'",
