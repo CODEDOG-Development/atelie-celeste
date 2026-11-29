@@ -521,6 +521,21 @@ function mostrarConfirmacao(resposta) {
 /* ============================================
    7. AVISO DE DEMONSTRAÇÃO
    ============================================ */
+/** O cabeçalho reflete quem está logado. */
+function atualizarLinkConta() {
+  const link = $('#linkConta');
+  if (!link) return;
+
+  const sessao = API.auth.sessao();
+
+  if (sessao) {
+    link.textContent = (sessao.nome || '').split(' ')[0] || 'Conta';
+    link.setAttribute('aria-label', 'Minha conta');
+  } else {
+    link.textContent = 'Entrar';
+  }
+}
+
 function mostrarFaixaDemo() {
   if (!API.ehDemo) return;
 
@@ -616,27 +631,13 @@ function instalarEventos() {
     }
   });
 
-  /* ---- finalizar ---- */
+  /* ---- finalizar: vai para a página de checkout ---- */
   $('#btnFinalizar')?.addEventListener('click', () => {
     if (carrinho.length === 0) {
       alert('Seu carrinho está vazio. Escolha ao menos uma peça.');
       return;
     }
-    fecharCarrinho();
-    $('#checkout').scrollIntoView({ behavior: 'smooth' });
-  });
-
-  /* ---- formulário ---- */
-  $('#formPedido')?.addEventListener('submit', (ev) => {
-    ev.preventDefault();   // sem isso a página recarrega e perde tudo
-
-    if (carrinho.length === 0) {
-      alert('Seu carrinho está vazio. Escolha ao menos uma peça.');
-      return;
-    }
-    if (!validar(ev.currentTarget)) return;
-
-    enviarPedido(ev.currentTarget);
+    location.href = 'checkout.html';
   });
 
   /* ---- redimensionar ---- */
@@ -657,6 +658,7 @@ async function iniciar() {
   instalarVigiaDeImagens();   // antes de qualquer <img> ser criada
   mostrarFaixaDemo();
   instalarEventos();
+  atualizarLinkConta();
   renderizarCarrinho();
   await carregarCatalogo();
 }

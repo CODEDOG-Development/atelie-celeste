@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha conta — Ateliê Celeste</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css?v=11">
+</head>
+
+<body class="pagina-interna">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span>celeste</span>
+            <small>ATELIÊ DE BORDADO</small>
+        </a>
+
+        <nav id="nav">
+            <a href="index.html#camiseta">Camiseta</a>
+            <a href="index.html#moletom">Moletom</a>
+            <a href="index.html#ecobag">Ecobag</a>
+            <a href="index.html#sobre">Sobre</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="index.html" class="cart-button">Voltar à loja</a>
+            <button class="menu-icon" id="btnMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="interna">
+
+        <!-- ===== VISITANTE: entrar ou cadastrar ===== -->
+        <section class="painel-conta" id="areaVisitante" hidden>
+
+            <div class="conta-cabecalho">
+                <span class="eyebrow">ÁREA DO CLIENTE</span>
+                <h1>Sua <em>conta.</em></h1>
+                <p>Acompanhe seus pedidos e guarde seus dados para a próxima compra.</p>
+            </div>
+
+            <div class="abas" role="tablist">
+                <button class="aba ativa" id="abaEntrar" role="tab"
+                        aria-selected="true" aria-controls="formEntrar">Entrar</button>
+                <button class="aba" id="abaCadastrar" role="tab"
+                        aria-selected="false" aria-controls="formCadastrar">Criar conta</button>
+            </div>
+
+            <!-- ENTRAR -->
+            <form class="cartao-form" id="formEntrar" role="tabpanel" novalidate>
+                <div class="campo">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" name="email" autocomplete="email" required>
+                    <span class="campo-erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="loginSenha">Senha</label>
+                    <input type="password" id="loginSenha" name="senha"
+                           autocomplete="current-password" required>
+                    <span class="campo-erro"></span>
+                </div>
+
+                <p class="form-aviso" id="erroEntrar" hidden></p>
+
+                <button type="submit" class="button primary full">Entrar</button>
+            </form>
+
+            <!-- CADASTRAR -->
+            <form class="cartao-form" id="formCadastrar" role="tabpanel" novalidate hidden>
+                <div class="campo">
+                    <label for="cadNome">Nome completo</label>
+                    <input type="text" id="cadNome" name="nome" autocomplete="name" required>
+                    <span class="campo-erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="cadEmail">E-mail</label>
+                    <input type="email" id="cadEmail" name="email" autocomplete="email" required>
+                    <span class="campo-erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="cadTelefone">WhatsApp com DDD</label>
+                    <input type="tel" id="cadTelefone" name="telefone"
+                           placeholder="31 99999-9999" autocomplete="tel" required>
+                    <span class="campo-erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="cadSenha">Senha (mín. 8 caracteres)</label>
+                    <input type="password" id="cadSenha" name="senha"
+                           autocomplete="new-password" required minlength="8">
+                    <span class="campo-erro"></span>
+                </div>
+
+                <p class="form-aviso" id="erroCadastrar" hidden></p>
+
+                <button type="submit" class="button primary full">Criar minha conta</button>
+            </form>
+
+        </section>
+
+
+        <!-- ===== LOGADO: dados e pedidos ===== -->
+        <section class="painel-conta largo" id="areaCliente" hidden>
+
+            <div class="conta-cabecalho">
+                <span class="eyebrow">ÁREA DO CLIENTE</span>
+                <h1>Olá, <em id="saudacaoNome">cliente</em></h1>
+            </div>
+
+            <div class="conta-grade">
+
+                <aside class="cartao-form conta-dados">
+                    <h2>Seus dados</h2>
+                    <dl class="lista-dados">
+                        <dt>Nome</dt>     <dd id="dadoNome">—</dd>
+                        <dt>E-mail</dt>   <dd id="dadoEmail">—</dd>
+                        <dt>WhatsApp</dt> <dd id="dadoTelefone">—</dd>
+                        <dt>Cliente desde</dt> <dd id="dadoDesde">—</dd>
+                    </dl>
+
+                    <button type="button" class="button full" id="btnSair">Sair da conta</button>
+                </aside>
+
+                <div class="conta-pedidos">
+                    <h2>Meus pedidos</h2>
+                    <div id="listaPedidos">
+                        <p class="catalogo-estado">Carregando…</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">
+            <span>celeste</span>
+            <small>ATELIÊ DE BORDADO</small>
+        </div>
+        <p>© 2026 Ateliê Celeste · atelieceleste.com.br</p>
+        <div class="social">Instagram &nbsp; · &nbsp; Pinterest &nbsp; · &nbsp; WhatsApp</div>
+    </footer>
+
+    <script src="js/api.js?v=11"></script>
+    <script src="js/conta.js?v=11"></script>
+</body>
+
+</html>

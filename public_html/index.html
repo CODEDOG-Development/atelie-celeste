@@ -15,7 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css?v=10">
+    <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 
 <body>
@@ -65,6 +65,8 @@
         </nav>
 
         <div class="nav-actions">
+
+            <a href="conta.html" class="link-conta" id="linkConta">Entrar</a>
 
             <button class="cart-button" id="btnCarrinho" aria-label="Abrir carrinho">
                 Carrinho
@@ -377,7 +379,10 @@
 
 
         <!-- =====================================================
-             CHECKOUT
+             CHAMADA PARA O CHECKOUT
+             O checkout agora é página própria (checkout.html):
+             várias etapas num <section> escondido competiriam com
+             o resto da página e piorariam a conversão no celular.
              ===================================================== -->
 
         <section class="checkout" id="checkout">
@@ -399,74 +404,14 @@
                     </h2>
 
                     <p>
-                        Preencha seus dados. O pedido vai direto para o nosso
-                        WhatsApp com o resumo pronto.
+                        Escolha suas peças, revise o carrinho e finalize em
+                        poucos passos. Pagamento por Pix, cartão ou boleto.
                     </p>
 
-                </div>
-
-
-                <div class="checkout-grid" id="checkoutConteudo">
-
-                    <form class="checkout-form" id="formPedido" novalidate>
-
-                        <div class="campo">
-                            <label for="nome">Nome completo *</label>
-                            <input type="text" id="nome" name="nome" autocomplete="name" required>
-                            <span class="campo-erro"></span>
-                        </div>
-
-                        <div class="campo">
-                            <label for="whatsapp">WhatsApp com DDD *</label>
-                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="31 99999-9999"
-                                   autocomplete="tel" required>
-                            <span class="campo-erro"></span>
-                        </div>
-
-                        <div class="campo">
-                            <label for="cidade">Cidade / UF *</label>
-                            <input type="text" id="cidade" name="cidade" placeholder="Belo Horizonte / MG" required>
-                            <span class="campo-erro"></span>
-                        </div>
-
-                        <div class="campo">
-                            <label for="entrega">Entrega</label>
-                            <select id="entrega" name="entrega">
-                                <option value="Correios">Correios</option>
-                                <option value="Retirada no ateliê">Retirar no ateliê</option>
-                                <option value="Entrega local">Entrega local</option>
-                            </select>
-                        </div>
-
-                        <div class="campo">
-                            <label for="observacao">Personalização / observações</label>
-                            <textarea id="observacao" name="observacao" rows="4"
-                                placeholder="Ex.: monograma com a letra I, linha rosa."></textarea>
-                        </div>
-
-                        <button type="submit" class="button dark full">
-                            Enviar pedido
-                        </button>
-
-                        <p class="checkout-nota">
-                            Você confere tudo no WhatsApp antes de pagar.
-                        </p>
-
-                    </form>
-
-
-                    <aside class="checkout-resumo">
-
-                        <h3>Resumo</h3>
-
-                        <div id="resumoItens"></div>
-
-                        <div class="resumo-total">
-                            <span>TOTAL</span>
-                            <strong id="resumoTotal">R$ 0,00</strong>
-                        </div>
-
-                    </aside>
+                    <div class="checkout-acoes">
+                        <a href="checkout.html" class="button dark">Ir para o checkout</a>
+                        <a href="conta.html" class="button">Minha conta</a>
+                    </div>
 
                 </div>
 
@@ -535,8 +480,8 @@
 
 
     <!-- api.js define DE ONDE vêm os dados; app.js não sabe nem precisa saber -->
-    <script src="js/api.js?v=10"></script>
-    <script src="js/app.js?v=10"></script>
+    <script src="js/api.js?v=11"></script>
+    <script src="js/app.js?v=11"></script>
 </body>
 
 </html>

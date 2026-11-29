@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar compra — Ateliê Celeste</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css?v=11">
+</head>
+
+<body class="pagina-interna">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span>celeste</span>
+            <small>ATELIÊ DE BORDADO</small>
+        </a>
+
+        <div class="nav-actions">
+            <a href="index.html" class="cart-button">Continuar comprando</a>
+        </div>
+    </header>
+
+    <main class="interna">
+
+        <!-- Carrinho vazio -->
+        <section class="painel-conta" id="areaVazio" hidden>
+            <div class="vazio-bloco">
+                <h1>Seu carrinho está vazio</h1>
+                <p>Escolha uma peça para bordar e volte aqui.</p>
+                <a class="button primary" href="index.html">Ver o catálogo</a>
+            </div>
+        </section>
+
+        <!-- Checkout -->
+        <section class="checkout-pagina" id="areaCheckout" hidden>
+
+            <div class="conta-cabecalho">
+                <span class="eyebrow">FINALIZAR COMPRA</span>
+                <h1>Quase <em>lá.</em></h1>
+            </div>
+
+            <!-- Trilha de etapas -->
+            <ol class="etapas" id="etapas">
+                <li class="etapa ativa" data-etapa="1"><span>1</span> Identificação</li>
+                <li class="etapa"       data-etapa="2"><span>2</span> Entrega</li>
+                <li class="etapa"       data-etapa="3"><span>3</span> Pagamento</li>
+            </ol>
+
+            <div class="checkout-colunas">
+
+                <div class="checkout-passos">
+
+                    <!-- ETAPA 1 -->
+                    <section class="passo" id="passo1">
+                        <div class="cartao-form">
+                            <h2>Quem está comprando</h2>
+
+                            <div id="blocoLogado" hidden>
+                                <p class="linha-logado">
+                                    Comprando como <strong id="nomeLogado"></strong>
+                                    <span id="emailLogado"></span>
+                                </p>
+                                <button type="button" class="button" id="btnTrocarConta">
+                                    Usar outra conta
+                                </button>
+                            </div>
+
+                            <div id="blocoVisitante">
+                                <p class="ajuda">
+                                    Com conta você acompanha o pedido depois.
+                                    Sem conta também dá — é só preencher abaixo.
+                                </p>
+
+                                <div class="acoes-conta">
+                                    <a class="button primary" href="conta.html?volta=checkout">Entrar</a>
+                                    <a class="button" href="conta.html?aba=cadastrar&volta=checkout">Criar conta</a>
+                                </div>
+
+                                <div class="separador"><span>ou siga sem cadastro</span></div>
+
+                                <form id="formConvidado" novalidate>
+                                    <div class="campo">
+                                        <label for="cvNome">Nome completo</label>
+                                        <input type="text" id="cvNome" name="nome" autocomplete="name" required>
+                                        <span class="campo-erro"></span>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="cvEmail">E-mail</label>
+                                        <input type="email" id="cvEmail" name="email" autocomplete="email" required>
+                                        <span class="campo-erro"></span>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="cvTelefone">WhatsApp com DDD</label>
+                                        <input type="tel" id="cvTelefone" name="telefone"
+                                               placeholder="31 99999-9999" autocomplete="tel" required>
+                                        <span class="campo-erro"></span>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <button type="button" class="button primary full" id="btnEtapa1">
+                                Continuar para entrega
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- ETAPA 2 -->
+                    <section class="passo" id="passo2" hidden>
+                        <form class="cartao-form" id="formEntrega" novalidate>
+                            <h2>Onde entregamos</h2>
+
+                            <div class="campo">
+                                <label for="enCep">CEP</label>
+                                <input type="text" id="enCep" name="cep" inputmode="numeric"
+                                       placeholder="30000-000" autocomplete="postal-code" required>
+                                <span class="campo-erro"></span>
+                            </div>
+
+                            <div class="campo-duplo">
+                                <div class="campo">
+                                    <label for="enEndereco">Endereço</label>
+                                    <input type="text" id="enEndereco" name="endereco"
+                                           autocomplete="address-line1" required>
+                                    <span class="campo-erro"></span>
+                                </div>
+
+                                <div class="campo campo-curto">
+                                    <label for="enNumero">Número</label>
+                                    <input type="text" id="enNumero" name="numero" required>
+                                    <span class="campo-erro"></span>
+                                </div>
+                            </div>
+
+                            <div class="campo-duplo">
+                                <div class="campo">
+                                    <label for="enBairro">Bairro</label>
+                                    <input type="text" id="enBairro" name="bairro" required>
+                                    <span class="campo-erro"></span>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="enComplemento">Complemento</label>
+                                    <input type="text" id="enComplemento" name="complemento">
+                                    <span class="campo-erro"></span>
+                                </div>
+                            </div>
+
+                            <div class="campo-duplo">
+                                <div class="campo">
+                                    <label for="enCidade">Cidade</label>
+                                    <input type="text" id="enCidade" name="cidade"
+                                           autocomplete="address-level2" required>
+                                    <span class="campo-erro"></span>
+                                </div>
+
+                                <div class="campo campo-curto">
+                                    <label for="enUf">UF</label>
+                                    <input type="text" id="enUf" name="uf" maxlength="2"
+                                           autocomplete="address-level1" required>
+                                    <span class="campo-erro"></span>
+                                </div>
+                            </div>
+
+                            <div class="campo">
+                                <label for="enObs">Personalização / observações</label>
+                                <textarea id="enObs" name="obs" rows="3"
+                                          placeholder="Ex.: monograma com a letra I, linha rosa."></textarea>
+                            </div>
+
+                            <div class="botoes-passo">
+                                <button type="button" class="button" id="btnVoltar2">Voltar</button>
+                                <button type="submit" class="button primary">Continuar para pagamento</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- ETAPA 3 -->
+                    <section class="passo" id="passo3" hidden>
+                        <div class="cartao-form">
+                            <h2>Como quer pagar</h2>
+
+                            <div class="opcoes-pagamento" id="opcoesPagamento">
+                                <label class="opcao-pag">
+                                    <input type="radio" name="pagamento" value="pix" checked>
+                                    <span class="opcao-corpo">
+                                        <strong>Pix</strong>
+                                        <small>Aprovação na hora</small>
+                                    </span>
+                                </label>
+
+                                <label class="opcao-pag">
+                                    <input type="radio" name="pagamento" value="cartao">
+                                    <span class="opcao-corpo">
+                                        <strong>Cartão de crédito</strong>
+                                        <small>Em até 3x sem juros</small>
+                                    </span>
+                                </label>
+
+                                <label class="opcao-pag">
+                                    <input type="radio" name="pagamento" value="boleto">
+                                    <span class="opcao-corpo">
+                                        <strong>Boleto</strong>
+                                        <small>Compensa em até 3 dias úteis</small>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <p class="ajuda nota-seguranca">
+                                O pagamento acontece numa página do Mercado Pago.
+                                Dados de cartão não passam pelo servidor do ateliê.
+                            </p>
+
+                            <div class="botoes-passo">
+                                <button type="button" class="button" id="btnVoltar3">Voltar</button>
+                                <button type="button" class="button primary" id="btnPagar">
+                                    Finalizar pedido
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONFIRMAÇÃO -->
+                    <section class="passo" id="passoFim" hidden></section>
+
+                </div>
+
+                <!-- Resumo fixo -->
+                <aside class="resumo-lateral" id="resumoLateral">
+                    <h2>Resumo</h2>
+                    <div id="resumoItens"></div>
+
+                    <div class="resumo-linha-total">
+                        <span>Subtotal</span>
+                        <strong id="resumoSubtotal">R$ 0,00</strong>
+                    </div>
+
+                    <p class="ajuda">Frete e prazo de produção combinados no fechamento.</p>
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">
+            <span>celeste</span>
+            <small>ATELIÊ DE BORDADO</small>
+        </div>
+        <p>© 2026 Ateliê Celeste · atelieceleste.com.br</p>
+        <div class="social">Instagram &nbsp; · &nbsp; Pinterest &nbsp; · &nbsp; WhatsApp</div>
+    </footer>
+
+    <script src="js/api.js?v=11"></script>
+    <script src="js/checkout.js?v=11"></script>
+</body>
+
+</html>

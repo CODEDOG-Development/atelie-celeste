@@ -134,11 +134,51 @@ CREATE TABLE IF NOT EXISTS produto_opcoes (
 
 
 -- ============================================================
+--  5b. CLIENTES (conta da loja)
+--
+--  Separada de 'usuarios' de propósito: são dois mundos com
+--  permissões, telas e riscos diferentes. Juntar os dois numa
+--  tabela com coluna "tipo" é o atalho que, mais cedo ou mais
+--  tarde, deixa um cliente entrar no painel por um bug de
+--  comparação.
+--
+--  A compra sem cadastro continua existindo: em 'pedidos',
+--  cliente_id aceita NULL.
+-- ============================================================
+CREATE TABLE IF NOT EXISTS clientes (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome          VARCHAR(140) NOT NULL,
+  email         VARCHAR(190) NOT NULL,
+  telefone      VARCHAR(20)  NOT NULL DEFAULT '',
+  senha_hash    VARCHAR(255) NOT NULL,
+
+  -- Endereço padrão, preenchido na primeira compra
+  cep           CHAR(8)      NOT NULL DEFAULT '',
+  endereco      VARCHAR(180) NOT NULL DEFAULT '',
+  numero        VARCHAR(20)  NOT NULL DEFAULT '',
+  complemento   VARCHAR(80)  NOT NULL DEFAULT '',
+  bairro        VARCHAR(100) NOT NULL DEFAULT '',
+  cidade        VARCHAR(100) NOT NULL DEFAULT '',
+  uf            CHAR(2)      NOT NULL DEFAULT '',
+
+  ativo         TINYINT(1)   NOT NULL DEFAULT 1,
+  ultimo_login  DATETIME     NULL,
+  criado_em     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_clientes_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- ============================================================
 --  6. PEDIDOS
 -- ============================================================
 CREATE TABLE IF NOT EXISTS pedidos (
   id                BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   codigo            CHAR(12)     NOT NULL,   -- 'CEL-7K3M9QX2' para o cliente citar
+
+  -- NULL = compra sem cadastro. O pedido existe do mesmo jeito.
+  cliente_id        INT UNSIGNED NULL,
 
   -- Dados de contato e entrega
   nome              VARCHAR(140) NOT NULL,
@@ -175,7 +215,13 @@ CREATE TABLE IF NOT EXISTS pedidos (
   UNIQUE KEY uq_pedidos_codigo (codigo),
   KEY idx_pedidos_status (status, criado_em),
   KEY idx_pedidos_email (email),
-  KEY idx_pedidos_mp_payment (mp_payment_id)
+  KEY idx_pedidos_mp_payment (mp_payment_id),
+  KEY idx_pedidos_cliente (cliente_id, criado_em),
+
+  -- SET NULL: excluir um cliente não pode apagar o histórico de vendas
+  CONSTRAINT fk_pedidos_cliente
+    FOREIGN KEY (cliente_id) REFERENCES clientes (id)
+    ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 

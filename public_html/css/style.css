@@ -2875,3 +2875,871 @@ footer p,
 
   text-decoration: line-through;
 }
+
+
+/* =========================================
+   21. PÁGINAS INTERNAS (conta e checkout)
+========================================= */
+
+.pagina-interna {
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 100vh;
+}
+
+.pagina-interna main {
+
+  flex: 1;
+}
+
+.interna {
+
+  max-width: 1100px;
+
+  margin-inline: auto;
+
+  padding: 60px 7% 100px;
+
+  width: 100%;
+}
+
+.conta-cabecalho {
+
+  text-align: center;
+
+  margin-bottom: 40px;
+}
+
+.conta-cabecalho h1 {
+
+  font-family: var(--serif);
+
+  font-size: clamp(38px, 6vw, 62px);
+
+  line-height: .95;
+
+  letter-spacing: -3px;
+
+  margin-top: 10px;
+}
+
+.conta-cabecalho em {
+
+  color: var(--pink);
+
+  font-style: italic;
+}
+
+.conta-cabecalho p {
+
+  margin-top: 16px;
+
+  font-size: 15px;
+
+  color: #666;
+}
+
+.painel-conta {
+
+  max-width: 480px;
+
+  margin-inline: auto;
+}
+
+.painel-conta.largo {
+
+  max-width: 1000px;
+}
+
+/* ---------- Cartão de formulário ---------- */
+
+.cartao-form {
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  box-shadow: 8px 8px 0 var(--black);
+
+  padding: 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+.cartao-form h2 {
+
+  font-family: var(--serif);
+
+  font-size: 26px;
+
+  letter-spacing: -1px;
+}
+
+.ajuda {
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  color: #777;
+}
+
+.form-aviso {
+
+  padding: 12px 14px;
+
+  border: 2px solid #c2185b;
+
+  border-radius: var(--raio-p);
+
+  background: #fdeaf1;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  color: #c2185b;
+}
+
+/* ---------- Abas ---------- */
+
+.abas {
+
+  display: flex;
+
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.aba {
+
+  flex: 1;
+
+  padding: 13px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.aba.ativa {
+
+  background: var(--black);
+
+  color: var(--white);
+}
+
+/* ---------- Conta: dados e pedidos ---------- */
+
+.conta-grade {
+
+  display: grid;
+
+  grid-template-columns: 300px 1fr;
+
+  gap: 25px;
+
+  align-items: start;
+}
+
+.lista-dados {
+
+  display: grid;
+
+  grid-template-columns: auto 1fr;
+
+  gap: 8px 14px;
+
+  font-size: 14px;
+
+  margin-bottom: 8px;
+}
+
+.lista-dados dt {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  color: #999;
+
+  align-self: center;
+}
+
+.lista-dados dd {
+
+  font-weight: 500;
+
+  word-break: break-word;
+}
+
+.conta-pedidos h2 {
+
+  font-family: var(--serif);
+
+  font-size: 26px;
+
+  margin-bottom: 18px;
+
+  letter-spacing: -1px;
+}
+
+.pedido-card {
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  padding: 22px;
+
+  margin-bottom: 16px;
+}
+
+.pedido-topo {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+}
+
+.pedido-codigo {
+
+  font-family: var(--serif);
+
+  font-size: 20px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.pedido-status {
+
+  padding: 5px 13px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  background: var(--yellow);
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.pedido-status.status-pago,
+.pedido-status.status-entregue { background: #b7e4c7; }
+
+.pedido-status.status-cancelado { background: #f4b1d0; }
+
+.pedido-data {
+
+  font-size: 11px;
+
+  letter-spacing: 1px;
+
+  color: #999;
+
+  margin-top: 6px;
+}
+
+.pedido-itens {
+
+  list-style: none;
+
+  margin: 16px 0;
+
+  font-size: 14px;
+
+  line-height: 1.9;
+}
+
+.pedido-itens em {
+
+  font-style: normal;
+
+  color: #999;
+}
+
+.pedido-rodape {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding-top: 14px;
+
+  border-top: 2px solid var(--black);
+}
+
+.pedido-rodape span {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.pedido-rodape strong {
+
+  font-family: var(--serif);
+
+  font-size: 24px;
+}
+
+.vazio-bloco {
+
+  text-align: center;
+
+  padding: 50px 20px;
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+}
+
+.vazio-bloco h1 {
+
+  font-family: var(--serif);
+
+  font-size: 32px;
+
+  margin-bottom: 12px;
+}
+
+.vazio-bloco p {
+
+  margin-bottom: 22px;
+
+  color: #666;
+}
+
+
+/* =========================================
+   22. CHECKOUT EM ETAPAS
+========================================= */
+
+.checkout-pagina {
+
+  max-width: 1000px;
+
+  margin-inline: auto;
+}
+
+.etapas {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  list-style: none;
+
+  margin-bottom: 34px;
+
+  flex-wrap: wrap;
+}
+
+.etapa {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 17px;
+
+  border: 2px solid var(--black);
+
+  border-radius: 999px;
+
+  background: var(--white);
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+
+  opacity: .45;
+}
+
+.etapa span {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 21px;
+
+  height: 21px;
+
+  border-radius: 50%;
+
+  background: var(--black);
+
+  color: var(--white);
+
+  font-size: 10px;
+}
+
+.etapa.ativa { opacity: 1; }
+
+/* Etapa já cumprida: clicável para voltar e revisar */
+.etapa.feita {
+
+  opacity: 1;
+
+  background: var(--yellow);
+
+  cursor: pointer;
+}
+
+.checkout-colunas {
+
+  display: grid;
+
+  grid-template-columns: 1fr 320px;
+
+  gap: 25px;
+
+  align-items: start;
+}
+
+.resumo-lateral {
+
+  position: sticky;
+
+  top: 110px;
+
+  background: var(--white);
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio);
+
+  box-shadow: 8px 8px 0 var(--black);
+
+  padding: 26px;
+}
+
+.resumo-lateral h2 {
+
+  font-family: var(--serif);
+
+  font-size: 24px;
+
+  padding-bottom: 13px;
+
+  margin-bottom: 13px;
+
+  border-bottom: 2px solid var(--black);
+}
+
+.resumo-linha-total {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-top: 16px;
+
+  padding-top: 16px;
+
+  border-top: 2px solid var(--black);
+}
+
+.resumo-linha-total span {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.resumo-linha-total strong {
+
+  font-family: var(--serif);
+
+  font-size: 27px;
+}
+
+.campo-duplo {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 14px;
+}
+
+.campo-curto {
+
+  max-width: 140px;
+}
+
+.botoes-passo {
+
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 8px;
+}
+
+.botoes-passo .button {
+
+  flex: 1;
+}
+
+.linha-logado {
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+.linha-logado span {
+
+  display: block;
+
+  font-size: 13px;
+
+  color: #888;
+}
+
+.acoes-conta {
+
+  display: flex;
+
+  gap: 12px;
+}
+
+.acoes-conta .button {
+
+  flex: 1;
+}
+
+/* Separador com texto no meio da linha */
+.separador {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin: 6px 0;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  color: #aaa;
+}
+
+.separador::before,
+.separador::after {
+
+  content: '';
+
+  flex: 1;
+
+  height: 2px;
+
+  background: #e4e0d2;
+}
+
+/* ---------- Opções de pagamento ---------- */
+
+.opcoes-pagamento {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+.opcao-pag {
+
+  position: relative;
+
+  display: block;
+
+  cursor: pointer;
+}
+
+/* O radio ocupa a área inteira da opção: o foco não desloca
+   a página e o alvo de toque é o cartão todo. */
+.opcao-pag input {
+
+  position: absolute;
+
+  inset: 0;
+
+  margin: 0;
+
+  opacity: 0;
+
+  appearance: none;
+
+  cursor: pointer;
+}
+
+.opcao-corpo {
+
+  display: block;
+
+  padding: 16px 19px;
+
+  border: 2px solid var(--black);
+
+  border-radius: var(--raio-p);
+
+  background: var(--cream);
+
+  transition: background .2s ease;
+}
+
+.opcao-corpo strong {
+
+  display: block;
+
+  font-size: 15px;
+}
+
+.opcao-corpo small {
+
+  font-size: 12px;
+
+  color: #888;
+}
+
+.opcao-pag input:checked + .opcao-corpo {
+
+  background: var(--pink-light);
+
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.opcao-pag input:focus-visible + .opcao-corpo {
+
+  outline: 3px solid var(--purple);
+
+  outline-offset: 2px;
+}
+
+.nota-seguranca {
+
+  padding: 13px 15px;
+
+  border-radius: var(--raio-p);
+
+  background: var(--cream);
+
+  border: 2px dashed #ccc;
+}
+
+.confirmacao-acoes {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 11px;
+
+  margin-top: 24px;
+}
+
+
+/* ---------- Responsivo das internas ---------- */
+
+@media (max-width: 860px) {
+
+  .conta-grade,
+  .checkout-colunas {
+
+      grid-template-columns: 1fr;
+  }
+
+  /* No celular o resumo sobe: ninguém preenche endereço às cegas */
+  .resumo-lateral {
+
+      position: static;
+
+      order: -1;
+  }
+
+  .etapa {
+
+      font-size: 9px;
+
+      padding: 8px 12px;
+  }
+}
+
+@media (max-width: 560px) {
+
+  .interna {
+
+      padding: 40px 6% 70px;
+  }
+
+  .cartao-form {
+
+      padding: 22px;
+
+      box-shadow: 5px 5px 0 var(--black);
+  }
+
+  .campo-duplo {
+
+      grid-template-columns: 1fr;
+  }
+
+  .campo-curto {
+
+      max-width: none;
+  }
+
+  .botoes-passo,
+  .acoes-conta {
+
+      flex-direction: column;
+  }
+
+  .etapa span {
+
+      width: 18px;
+
+      height: 18px;
+
+      font-size: 9px;
+  }
+}
+
+
+/* ---------- Link da conta no cabeçalho ---------- */
+
+.link-conta {
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  color: var(--black);
+
+  padding: 11px 15px;
+
+  border-radius: 999px;
+
+  transition: background .2s ease;
+
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+
+  .link-conta:hover {
+
+      background: var(--pink-light);
+  }
+}
+
+.checkout-acoes {
+
+  display: flex;
+
+  gap: 12px;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  margin-top: 30px;
+}
+
+@media (max-width: 620px) {
+
+  .link-conta {
+
+      padding: 9px 10px;
+
+      font-size: 9px;
+  }
+
+  .checkout-acoes .button {
+
+      width: 100%;
+  }
+}
