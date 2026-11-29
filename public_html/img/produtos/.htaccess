@@ -1,0 +1,40 @@
+# ============================================================
+#  PASTA DE UPLOAD — execução desligada
+#
+#  Esta é a defesa mais importante de toda a aplicação.
+#
+#  O ataque clássico: o atacante encontra o formulário de upload
+#  de foto do produto e envia um arquivo chamado "gato.php.jpg"
+#  com código PHP dentro. Se o servidor executar PHP nesta pasta,
+#  abrir /img/produtos/gato.php.jpg roda o código dele COM AS
+#  PERMISSÕES DO SEU SITE. Daí ele lê o config.php, pega a senha
+#  do banco e o jogo acabou.
+#
+#  Com as regras abaixo, o arquivo é entregue como texto inerte.
+#  A validação no PHP (Fase 3) é a outra camada; esta aqui é a
+#  que funciona mesmo quando a validação falha.
+# ============================================================
+
+# Nenhum handler de script roda aqui
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule lsapi_module>
+    php_flag engine off
+</IfModule>
+
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .pht .phar
+RemoveType    .php .phtml .php3 .php4 .php5 .php7 .php8 .pht .phar
+
+# E, por cima disso, só imagem pode ser aberta
+<FilesMatch "(?i)\.(php|phtml|phar|pht|cgi|pl|py|sh|htaccess)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+Options -Indexes -ExecCGI

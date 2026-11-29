@@ -1,0 +1,21 @@
+# ============================================================
+#  BLOQUEIO TOTAL — pasta /app
+#
+#  Aqui ficam config.php (com a senha do banco) e erros.log.
+#  Nada nesta pasta pode ser aberto pelo navegador: ela só é
+#  lida pelo PHP, por require, a partir das pastas públicas.
+#
+#  Se um dia este .htaccess sumir, a senha do banco fica a um
+#  endereço de distância. Por isso a regra é dupla abaixo.
+# ============================================================
+
+# Apache 2.4 / LiteSpeed (Hostinger)
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+# Apache 2.2 (servidores antigos)
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

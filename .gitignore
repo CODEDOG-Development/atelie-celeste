@@ -1,0 +1,45 @@
+# ============================================================
+#  NUNCA versionar — segredos
+#  Esta é a parte mais importante do arquivo.
+# ============================================================
+app/config.php
+app/*.log
+app/erros.log
+.env
+.env.*
+*.pem
+*.key
+
+# ============================================================
+#  Dados e uploads do cliente
+# ============================================================
+public_html/img/produtos/*
+!public_html/img/produtos/.htaccess
+!public_html/img/produtos/.gitkeep
+banco/*.dump.sql
+banco/backup*.sql
+
+# ============================================================
+#  Instalador — nunca deve viver em repositório público
+#  (fica só na sua máquina e é apagado do servidor após o uso)
+# ============================================================
+# public_html/instalar.php
+
+# ============================================================
+#  Lixo de editor e sistema
+# ============================================================
+.vscode/
+.idea/
+*.code-workspace
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+*.bak
+*.old
+
+# ============================================================
+#  Dependências (quando houver Composer, na Fase 6)
+# ============================================================
+/vendor/
+composer.lock

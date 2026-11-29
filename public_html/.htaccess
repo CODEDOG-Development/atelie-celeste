@@ -1,0 +1,67 @@
+# ============================================================
+#  ATELIÊ CELESTE — regras do servidor
+#  Apache / LiteSpeed (Hostinger)
+# ============================================================
+
+# ---------- 1. HTTPS obrigatório ----------
+# Sem isso, quem acessa por http:// manda a senha do admin em
+# texto puro pela rede.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# ---------- 2. HSTS ----------
+# Diz ao navegador: "deste site, só aceite HTTPS pelos próximos
+# 6 meses". Protege até a primeira requisição das próximas visitas.
+# Só ligue depois de confirmar que o HTTPS funciona em tudo.
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=15552000; includeSubDomains"
+</IfModule>
+
+# ---------- 3. Sem listagem de pastas ----------
+# Sem esta linha, abrir /img/ mostra o índice de todos os arquivos.
+Options -Indexes
+
+# ---------- 4. Arquivos que nunca devem ser servidos ----------
+<FilesMatch "(?i)\.(sql|log|md|ini|bak|old|sh|yml|json|lock|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Arquivos ocultos: .env, .git, .htpasswd
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# ---------- 5. Esconder a versão do PHP ----------
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# ---------- 6. Página de erro sem detalhes ----------
+ErrorDocument 403 "Acesso negado."
+ErrorDocument 404 "Página não encontrada."
+
+# ---------- 7. Cache dos estáticos ----------
+# O ?v= continua sendo o que força a atualização.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 7 days"
+    ExpiresByType text/javascript       "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg            "access plus 30 days"
+    ExpiresByType image/webp            "access plus 30 days"
+    ExpiresByType image/png             "access plus 30 days"
+    ExpiresByType text/html             "access plus 0 seconds"
+</IfModule>
